@@ -1,0 +1,14 @@
+﻿id,brand,name_ar,name_en,size_ar,size_en,price_sar_incl_vat,compare_at_sar,form,health_goals,image_file
+mag,NOW Foods,مغنيسيوم جلايسينات عالي الامتصاص,Magnesium Glycinate — High Absorption,180 قرص · 100 ملغ للقرص,180 tablets · 100 mg per tablet,119,145,tablets,sleep,assets/img/products/now-magnesium-glycinate.webp
+cgn,California Gold Nutrition,أوميغا 3 زيت سمك ممتاز,Omega-3 Premium Fish Oil,240 كبسولة هلامية · 180 EPA / 120 DHA,240 softgels · 180 EPA / 120 DHA,109,129,softgels,heart,assets/img/products/cgn-omega3-240.webp
+folic,NOW Foods,حمض الفوليك 800 مكغ مع فيتامين B12,Folic Acid 800 mcg with Vitamin B-12,250 قرص,250 tablets,45,,tablets,women,assets/img/products/now-folic-acid.webp
+selenium,NOW Foods,سيلينيوم 100 مكغ خالٍ من الخميرة,"Selenium 100 mcg, Yeast-Free",100 قرص,100 tablets,52,,tablets,immunity,assets/img/products/now-selenium.webp
+bcomplex,21st Century,فيتامين B المركّب مع فيتامين C,B-Complex plus Vitamin C,100 قرص,100 tablets,35,42,tablets,energy|immunity,assets/img/products/21st-b-complex-c.webp
+calmag,21st Century,كالسيوم ومغنيسيوم وزنك مع فيتامين D3,Calcium Magnesium Zinc + D3,90 قرص,90 tablets,32,,tablets,bones,assets/img/products/21st-cal-mag-zinc-d3.webp
+csilver,Centrum,سنتروم سيلفر للبالغين +50 مع اللوتين,Centrum Silver Adults 50+ with Lutein,30 قرصاً,30 tablets,34,,tablets,fifty|energy,assets/img/products/centrum-silver-50.webp
+cadults,Centrum,سنتروم للبالغين متعدد الفيتامينات مع اللوتين,Centrum Adults Multivitamin with Lutein,30 قرصاً,30 tablets,30,,tablets,immunity|energy,assets/img/products/centrum-adults.webp
+redoxon,Redoxon,ريدوكسون فيتامين C ‏1000 ملغ بنكهة البرتقال,"Redoxon Vitamin C 1000 mg, Orange",15 قرصاً فواراً,15 effervescent tablets,19,,effervescent,immunity,assets/img/products/redoxon-vitc-1000.webp
+jp,JP · Jamjoom Pharma,جي بي أوميغا 3 زيت السمك 567 ملغ,JP Omega-3 Fish Oil 567 mg,60 كبسولة هلامية,60 softgel capsules,89,126.5,softgels,heart,assets/img/products/jp-omega3-567.webp
+afsyrup,Argivit,أرجيفيت فوكس شراب للأطفال,Argivit Focus Syrup for Kids,150 مل,150 ml,79,105,syrup,kids,assets/img/products/argivit-focus-syrup.webp
+assyrup,Argivit,أرجيفيت سمارت شراب للأطفال,Argivit Smart Syrup for Kids,150 مل,150 ml,75,100,syrup,kids,assets/img/products/argivit-smart-syrup.webp
+aftabs,Argivit,أرجيفيت فوكس أقراص لليافعين,Argivit Focus Tablets for Teens,30 قرصاً · من 11 سنة,30 tablets · 11+ years,79,105,tablets,kids,assets/img/products/argivit-focus-tablets.webp
