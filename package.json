@@ -1,0 +1,11 @@
+{
+  "name": "natu-vita-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Natu Vita — local storefront prototype (Arabic/English) based on the Salla design",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js"
+  },
+  "engines": { "node": ">=14" }
+}
