@@ -1,5 +1,7 @@
 # Natu Vita Store — local version (Arabic / English)
 
+**Live demo · العرض المباشر:** https://mutasimkharif.github.io/natu-vita-store/ (GitHub Pages, updates about a minute after each commit to `main`)
+
 **التشغيل السريع:** فك ضغط المجلد، ثم على ويندوز انقر مرتين على `start-windows.bat`. سيفتح المتجر في المتصفح على العنوان `http://localhost:8080`. إن لم يكن Node.js أو Python مثبتاً، افتح الملف `index.html` مباشرة. لا يحتاج المتجر إلى إنترنت ولا إلى تثبيت أي حزم.
 
 ---
