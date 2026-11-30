@@ -1,5 +1,5 @@
 /* Product page */
-(function () {
+NV.boot(function () {
   var t = NV.t, L = NV.L, esc = NV.esc, ic = NV.ic;
   var p = NV.byId(NV.param('id') || 'mag');
 
@@ -10,6 +10,10 @@
   }
 
   var goal = NV.goals.find(function (g) { return g.id === p.goals[0]; });
+  var max = NV.maxQty(p), out = max === 0;
+  var stockLine = out ? '<span class="stock stock--out">' + ic('info', 18) + t('soldOut') + '</span>'
+    : typeof p.stock === 'number' && p.stock <= 5 ? '<span class="stock stock--low">' + ic('info', 18) + t('stockLeft', { n: p.stock }) + '</span>'
+    : '<span class="stock">' + ic('check', 18) + t('inStock') + '</span>';
   var d = NV.disc(p);
   var offLabel = d ? (NV.lang === 'ar' ? t('off') + ' ' + d + '%' : d + '% ' + t('off')) : '';
 
@@ -36,7 +40,7 @@
   var info = '<div class="info"><div class="info__brand"><a href="shop.html?brand=' + encodeURIComponent(p.brand) + '" dir="ltr">' + esc(p.brand) + '</a>' +
     (goal ? '<span class="muted">· <a class="muted" href="shop.html?goal=' + goal.id + '">' + esc(L(goal.name)) + '</a></span>' : '') + '</div>' +
     '<div><h1>' + esc(L(p.name)) + '</h1><p class="info__latin" dir="ltr" style="text-align:start">' + esc(p.latin) + '</p></div>' +
-    '<span class="stock">' + ic('check', 18) + t('inStock') + '</span>' +
+    stockLine +
     '<div class="pricebox panel"><div class="pricebox__row">' + NV.price(p, true) +
     (p.was ? '<span class="badge-sale">' + t('save') + ' ' + NV.money(p.was - p.price) + '</span>' : '') + '</div><small>' + t('vatIncl') + '</small></div>' +
     (p.badges.length ? '<div class="chips">' + p.badges.map(function (b) { return '<span class="pill">' + ic('check', 15) + esc(L(NV.badges[b])) + '</span>'; }).join('') + '</div>' : '') +
@@ -44,9 +48,10 @@
     '<div class="buy-bar"><div class="buy"><div class="stepper" role="group" aria-label="' + t('qty') + '">' +
     '<button type="button" id="inc" aria-label="' + t('inc') + '">' + ic('plus', 20) + '</button><output id="qty" aria-live="polite">1</output>' +
     '<button type="button" id="dec" aria-label="' + t('dec') + '" disabled>' + ic('minus', 20) + '</button></div>' +
-    '<button type="button" class="btn btn--primary btn--lg" id="add" data-add="' + p.id + '" data-qty="1">' + ic('bagplus', 22) + t('addToCart') + ' · <span id="line">' + NV.money(p.price) + '</span></button>' +
+    (out ? '<button type="button" class="btn btn--outline btn--lg" id="add" disabled>' + t('soldOut') + '<span id="line" hidden></span></button>'
+      : '<button type="button" class="btn btn--primary btn--lg" id="add" data-add="' + p.id + '" data-qty="1">' + ic('bagplus', 22) + t('addToCart') + ' · <span id="line">' + NV.money(p.price) + '</span></button>') +
     NV.wishBtn(p.id, 'wish--lg') + '</div></div>' +
-    '<button type="button" class="btn btn--dark btn--lg" data-add="' + p.id + '" data-qty="1" data-go="checkout.html" id="buynow">' + t('buyNow') + '</button>' +
+    '<button type="button" class="btn btn--dark btn--lg"' + (out ? ' disabled' : ' data-add="' + p.id + '" data-qty="1" data-go="checkout.html"') + ' id="buynow">' + t('buyNow') + '</button>' +
     '<div class="services panel">' + [['snow', 'svc1'], ['truck', 'svc2'], ['shield', 'svc3'], ['info', 'svc4']].map(function (s) {
       return '<div>' + ic(s[0], 22) + '<span>' + t(s[1]) + '</span></div>';
     }).join('') + '</div>' + NV.payChips() + '</div>';
@@ -77,7 +82,7 @@
   // routine: this product + two from other goals
   var others = NV.products.filter(function (x) { return x.id !== p.id && x.featured && !x.goals.some(function (g) { return p.goals.indexOf(g) > -1; }); });
   var pref = { sleep: ['calmag', 'bcomplex'], heart: ['mag', 'csilver'], kids: ['redoxon', 'cadults'], women: ['mag', 'cadults'], bones: ['mag', 'cgn'], immunity: ['cgn', 'mag'], energy: ['mag', 'cgn'], fifty: ['cgn', 'calmag'] }[p.goals[0]];
-  var routineIds = (pref || []).filter(function (id) { return id !== p.id; });
+  var routineIds = (pref || []).filter(function (id) { var x = NV.byId(id); return id !== p.id && x && !x.hidden; });
   others.forEach(function (x) { if (routineIds.length < 2 && routineIds.indexOf(x.id) === -1) routineIds.push(x.id); });
   var routine = [p].concat(routineIds.slice(0, 2).map(NV.byId));
   var routineTotal = routine.reduce(function (a, x) { return a + x.price; }, 0);
@@ -112,13 +117,14 @@
     });
   });
   // quantity
-  var qty = 1, out = document.getElementById('qty'), add = document.getElementById('add'), buy = document.getElementById('buynow');
+  var qty = 1, qtyOut = document.getElementById('qty'), add = document.getElementById('add'), buy = document.getElementById('buynow');
   function setQty(n) {
-    qty = Math.max(1, Math.min(20, n)); out.textContent = qty; add.dataset.qty = qty; buy.dataset.qty = qty;
+    qty = Math.max(1, Math.min(Math.max(max, 1), n)); qtyOut.textContent = qty; add.dataset.qty = qty; buy.dataset.qty = qty;
     document.getElementById('line').innerHTML = NV.money(p.price * qty);
-    document.getElementById('dec').disabled = qty === 1; document.getElementById('inc').disabled = qty === 20;
+    document.getElementById('dec').disabled = qty === 1; document.getElementById('inc').disabled = qty >= max;
   }
   document.getElementById('inc').addEventListener('click', function () { setQty(qty + 1); });
+  setQty(1);
   document.getElementById('dec').addEventListener('click', function () { setQty(qty - 1); });
   // tabs (arrow keys move between tabs)
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
@@ -135,4 +141,4 @@
     });
   });
   document.getElementById('review').addEventListener('click', function () { NV.toast(t('reviewDemo')); });
-})();
+});

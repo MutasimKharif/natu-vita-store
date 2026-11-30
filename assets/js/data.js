@@ -86,7 +86,7 @@ NV.products = [
       en: ['180 mg EPA and 120 mg DHA per softgel', 'Molecularly distilled fish oil', 'Fish-gelatin softgels']
     },
     desc: {
-      ar: 'زيت سمك مركّز من California Gold Nutrition بكبسولات هلامية مصنوعة من جيلاتين السمك. يوفّر الحمضين الدهنيين EPA وDHA من أوميغا 3، ويُقطّر جزيئياً لتنقيته.',
+      ar: 'زيت سمك مركّز من California Gold Nutrition بكبسولات هلامية مصنوعة من جيلاتين السمك. يوفّر الحمضين الدهنيين EPA و DHA من أوميغا 3، ويُقطّر جزيئياً لتنقيته.',
       en: 'Concentrated fish oil from California Gold Nutrition in fish-gelatin softgels, providing the omega-3 fatty acids EPA and DHA. Molecularly distilled for purity.'
     },
     facts: {

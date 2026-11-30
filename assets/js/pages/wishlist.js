@@ -1,5 +1,5 @@
 /* Wishlist page */
-(function () {
+NV.boot(function () {
   var t = NV.t, ic = NV.ic;
   NV.mount({ title: t('wishTitle'), body: '<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="index.html">' + t('home') + '</a>' + ic('chev', 14, 'flip') +
     '<span aria-current="page">' + t('wishTitle') + '</span></nav><div class="page-head"><h1>' + t('wishTitle') + '</h1></div><div id="wl"></div></div>' });
@@ -11,4 +11,4 @@
   }
   NV.on('wish', render);
   render();
-})();
+});

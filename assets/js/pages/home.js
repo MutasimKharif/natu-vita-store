@@ -1,5 +1,5 @@
 /* Home page */
-(function () {
+NV.boot(function () {
   var t = NV.t, L = NV.L, esc = NV.esc, ic = NV.ic;
   var P = function (id) { return NV.byId(id); };
 
@@ -66,22 +66,15 @@
   var brands = '<section class="wrap section" aria-labelledby="h-brands">' + NV.sectionHead(t('brandsTitle')).replace('<h2>', '<h2 id="h-brands">') +
     '<div class="brands">' + NV.brands.map(function (b) { return '<a href="shop.html?brand=' + encodeURIComponent(b) + '" dir="ltr">' + esc(b) + '</a>'; }).join('') + '</div></section>';
 
-  var story = '<section class="wrap section" aria-labelledby="h-story"><div class="story"><div class="story__copy">' +
-    '<span class="kicker">' + t('storyKicker') + '</span><h2 id="h-story">' + esc(t('storyTitle')) + '</h2><p class="read">' + esc(t('storyText')) + '</p>' +
-    '<div class="story__pts">' + [['leaf', 'story1'], ['flask', 'story2'], ['snow', 'story3']].map(function (x) {
-      return '<div class="story__pt"><i>' + ic(x[0], 22) + '</i><div><b>' + t(x[1]) + '</b><span>' + t(x[1] + 's') + '</span></div></div>';
-    }).join('') + '</div><a class="btn btn--gold" href="info.html?page=about">' + t('aboutCta') + ic('arrow', 18, 'flip') + '</a></div>' +
-    '<div class="story__img"><img src="assets/img/brand-emboss.webp" alt="' + esc(L(NV.config.storeName)) + '" loading="lazy"></div></div></section>';
-
   var news = '<section class="wrap section" aria-labelledby="h-news"><div class="newsletter"><div class="newsletter__intro"><i>' + ic('gift', 28) + '</i><div><h2 id="h-news">' + esc(t('nlTitle')) + '</h2><p class="muted">' + esc(t('nlText')) + '</p></div></div>' +
     '<form id="nl-form" novalidate><label for="nl" class="sr-only">' + t('email') + '</label><input id="nl" class="input input--pill" type="email" required placeholder="' + esc(t('emailPh')) + '" autocomplete="email">' +
     '<button type="submit" class="btn btn--primary">' + t('subscribe') + '</button><p class="msg msg--ok" id="nl-msg" role="status" style="flex-basis:100%"></p></form></div></section>';
 
-  NV.mount({ body: hero + trust + goals + picks + promos + offers + brands + story + news });
+  NV.mount({ body: hero + trust + goals + picks + promos + offers + brands + news });
 
   function renderPicks(id) {
     var tab = PICK_TABS.find(function (x) { return x.id === id; });
-    document.getElementById('picks').innerHTML = tab.ids.map(function (pid) { return NV.cardHTML(NV.byId(pid)); }).join('');
+    document.getElementById('picks').innerHTML = tab.ids.map(NV.byId).filter(function (x) { return x && !x.hidden; }).map(function (x) { return NV.cardHTML(x); }).join('');
     document.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === id); });
   }
   renderPicks('all');
@@ -91,6 +84,13 @@
     e.preventDefault();
     var inp = document.getElementById('nl'), msg = document.getElementById('nl-msg');
     if (!inp.checkValidity() || !inp.value) { msg.className = 'msg msg--bad'; msg.textContent = t('badEmail'); inp.focus(); return; }
-    msg.className = 'msg msg--ok'; msg.textContent = t('subscribed'); inp.value = '';
+    if (!NV.session.online) { msg.className = 'msg msg--ok'; msg.textContent = t('subscribed'); inp.value = ''; return; }
+    var btn = e.target.querySelector('button[type="submit"]'); NV.busy(btn, true);
+    NV.api('newsletter.php', { email: inp.value.trim() }).then(function (res) {
+      NV.busy(btn, false);
+      msg.className = 'msg ' + (res.ok ? 'msg--ok' : 'msg--bad');
+      msg.textContent = res.ok ? t('subscribed') : res.data.fields ? t('badEmail') : NV.errText(res);
+      if (res.ok) inp.value = '';
+    });
   });
-})();
+});
