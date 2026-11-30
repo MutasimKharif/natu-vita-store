@@ -29,8 +29,10 @@ NV.config = {
   // Contact details shown in the footer. Replace the placeholders.
   contact: {
     phone: '[رقم الهاتف]',
+    whatsapp: '[رقم واتساب]',
     email: '[البريد الإلكتروني]',
     hours: { ar: '[ساعات العمل]', en: '[Working hours]' },
+    replyTime: { ar: '[مدة الرد، مثل 24 ساعة]', en: '[reply time, e.g. 24 hours]' },  // shown after a support request
     cr: '[رقم السجل التجاري]',
     vat: '[الرقم الضريبي]'
   },

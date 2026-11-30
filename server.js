@@ -25,6 +25,13 @@ const server = http.createServer((req, res) => {
   if (urlPath.endsWith('/')) urlPath += 'index.html';
   const file = path.normalize(path.join(ROOT, urlPath));
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
+  // This preview server has no PHP: never send PHP source, the database scripts or dot-files.
+  // Accounts, orders and the admin panel need WAMP (Apache + PHP + MySQL) — see README.
+  const rel = path.relative(ROOT, file).split(path.sep);
+  if (path.extname(file).toLowerCase() === '.php' || rel[0] === 'database' || rel.some((p) => p.startsWith('.'))) {
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end('{"ok":false,"error":"no_php"}');
+  }
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });

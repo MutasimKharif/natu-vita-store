@@ -1,0 +1,5 @@
+# Natu Vita API — block direct access to settings and shared code
+<FilesMatch "^(config\.php|config\.example\.php|_bootstrap\.php)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

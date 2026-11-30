@@ -40,7 +40,19 @@ window.NV = window.NV || {};
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',
     gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8zM12 8s1.5-4.5 4-3.5S15 8 12 8z"/>',
     star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
-    rows: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+    rows: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M4 4l16 16"/><path d="M9.9 5.8A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.8 3.6M6.4 7.4A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    headset: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6" rx="1.5"/><rect x="17" y="13.5" width="4" height="6" rx="1.5"/><path d="M19 19.5c0 1.2-1.5 2-3.5 2H13"/>',
+    logout: '<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h9"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    chat: '<path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    dash: '<rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .9-1 1.6v.5M12 16.8v.3"/>',
+    wa: '<path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/><path d="M9.2 8.6c-.4 2.9 3.3 6.6 6.2 6.2l.6-1.6-1.9-.9-.9.8a5 5 0 0 1-2.5-2.5l.8-.9-.9-1.9z"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1M20 20v-4.5h-4.5"/>'
   };
   NV.ic = function (name, size, cls) {
     return '<svg class="ic ' + (cls || '') + '" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[name] + '</svg>';
@@ -70,7 +82,7 @@ window.NV = window.NV || {};
   };
 
   NV.cardHTML = function (p, compact) {
-    var d = NV.disc(p), href = NV.url('product.html', { id: p.id });
+    var d = NV.disc(p), href = NV.url('product.html', { id: p.id }), out = NV.soldOut(p);
     var tag = p.badges && p.badges.length ? '<span class="card__tag">' + esc(L(NV.badges[p.badges[0]])) + '</span>' : '';
     return '<article class="card' + (compact ? ' card--compact' : '') + '">' +
       '<a class="card__media" href="' + href + '"><img src="' + NV.img(p.img) + '" alt="' + esc(p.brand + ' — ' + L(p.name)) + '" loading="lazy" width="400" height="400">' + tag + '</a>' +
@@ -80,9 +92,10 @@ window.NV = window.NV || {};
       '<a class="card__name" href="' + href + '">' + esc(L(p.name)) + '</a>' +
       '<span class="card__spec">' + esc(L(p.spec)) + '</span></div>' +
       '<div class="card__foot">' + NV.price(p) +
-      (compact ? '<button type="button" class="btn-icon btn-icon--primary" data-add="' + p.id + '" aria-label="' + esc(t('addToCart') + ' — ' + L(p.name)) + '">' + ic('bagplus', 19) + '</button>' : '') +
+      (compact ? (out ? '<span class="card__out">' + t('soldOut') + '</span>' : '<button type="button" class="btn-icon btn-icon--primary" data-add="' + p.id + '" aria-label="' + esc(t('addToCart') + ' — ' + L(p.name)) + '">' + ic('bagplus', 19) + '</button>') : '') +
       '</div>' +
-      (compact ? '' : '<button type="button" class="btn btn--primary btn--block" data-add="' + p.id + '">' + ic('bagplus', 18) + t('addToCart') + '</button>') +
+      (compact ? '' : out ? '<button type="button" class="btn btn--outline btn--block" disabled>' + t('soldOut') + '</button>'
+        : '<button type="button" class="btn btn--primary btn--block" data-add="' + p.id + '">' + ic('bagplus', 18) + t('addToCart') + '</button>') +
       '</article>';
   };
 
@@ -101,7 +114,8 @@ window.NV = window.NV || {};
     return '<a class="skip" href="#main">' + t('skip') + '</a>' +
       '<div class="announce"><div class="wrap announce__in">' +
       '<span class="announce__msg">' + ic('snow', 16) + esc(t('announce')) + '</span>' +
-      '<span class="announce__links"><a href="info.html?page=orders">' + ic('box', 16) + esc(t('track')) + '</a>' +
+      '<span class="announce__links"><a href="account.html#orders">' + ic('box', 16) + esc(t('track')) + '</a>' +
+      '<a href="support.html">' + ic('headset', 16) + esc(t('support')) + '</a><a href="about.html">' + ic('leaf', 16) + esc(t('aboutUs')) + '</a>' +
       '<button type="button" class="lang-btn" data-lang="' + (NV.lang === 'ar' ? 'en' : 'ar') + '" lang="' + (NV.lang === 'ar' ? 'en' : 'ar') + '">' + ic('globe', 16) + t('otherLang') + '</button></span></div></div>' +
       '<header class="header"><div class="wrap header__in">' +
       '<button type="button" class="btn-icon header__menu" data-drawer-open aria-label="' + t('menu') + '">' + ic('menu', 24) + '</button>' +
@@ -110,7 +124,7 @@ window.NV = window.NV || {};
       '<input id="q" name="q" type="search" placeholder="' + esc(t('searchPh')) + '" value="' + esc(NV.param('q') || '') + '" autocomplete="off">' +
       '<button type="submit" class="btn btn--primary btn--sm">' + t('search') + '</button></form>' +
       '<nav class="header__actions" aria-label="' + t('account') + '">' +
-      '<a class="header__account" href="info.html?page=account">' + ic('user', 22) + '<span>' + t('account') + '</span></a>' +
+      accountLink() +
       '<a class="btn-icon btn-icon--line header__wish" href="wishlist.html" aria-label="' + t('wishlist') + '">' + ic('heart', 21) + '<span class="dot" data-wish-count hidden></span></a>' +
       '<a class="cart-btn" href="cart.html" aria-label="' + t('cart') + '">' + ic('bag', 21) + '<span class="cart-btn__total" data-cart-total></span><span class="cart-btn__count" data-cart-count aria-live="polite"></span></a>' +
       '</nav></div>' +
@@ -120,14 +134,40 @@ window.NV = window.NV || {};
       '</div></nav></header>';
   }
 
+  function accountLink() {
+    var u = NV.session.user;
+    if (u) return '<a class="header__account is-in" href="account.html" title="' + esc(u.email) + '">' + '<span class="avatar" aria-hidden="true">' + esc(initials(u.name)) + '</span>' +
+      '<span>' + esc(t('hello', { n: firstName(u.name) })) + '</span></a>';
+    if (NV.session.online) return '<a class="header__account" href="' + loginHref() + '">' + ic('user', 22) + '<span>' + t('signIn') + '</span></a>';
+    return '<a class="header__account" href="account.html">' + ic('user', 22) + '<span>' + t('account') + '</span></a>';
+  }
+  function firstName(n) { return String(n || '').trim().split(/\s+/)[0].slice(0, 16); }
+  // Arabic names: first letter only (two letters read oddly); Latin names: two initials.
+  function initials(n) {
+    var parts = String(n || '').trim().split(/\s+/);
+    if (/[\u0600-\u06FF]/.test(parts[0] || '')) return parts[0].charAt(0);
+    return ((parts[0] || '').charAt(0) + (parts[1] || '').charAt(0)).toUpperCase();
+  }
+  NV.initials = initials;
+  function loginHref() {
+    var page = document.body.dataset.page;
+    if (page === 'login' || page === 'signup') return 'login.html';
+    return NV.url('login.html', { next: location.pathname.split('/').pop() + location.search + location.hash });
+  }
+  NV.loginHref = loginHref;
+
   function drawer() {
     var links = NV.goals.map(function (g) { return '<a href="' + NV.url('shop.html', { goal: g.id }) + '">' + ic(g.icon, 20) + esc(L(g.name)) + '</a>'; }).join('');
     return '<div class="drawer" id="drawer" hidden><div class="drawer__scrim" data-drawer-close></div>' +
       '<div class="drawer__panel" role="dialog" aria-modal="true" aria-label="' + t('menu') + '">' +
       '<div class="drawer__head">' + NV.logo(false, true) + '<button type="button" class="btn-icon" data-drawer-close aria-label="' + t('close') + '">' + ic('x', 22) + '</button></div>' +
       '<nav class="drawer__nav"><a href="shop.html">' + ic('grid', 20) + t('allCats') + '</a>' + links +
-      '<a href="shop.html?sale=1" class="is-sale">' + ic('tag', 20) + t('offers') + '</a></nav>' +
-      '<div class="drawer__foot"><a href="info.html?page=orders">' + ic('box', 18) + t('track') + '</a>' +
+      '<a href="shop.html?sale=1" class="is-sale">' + ic('tag', 20) + t('offers') + '</a>' +
+      '<span class="drawer__sep" role="presentation"></span>' +
+      (NV.session.user ? '<a href="account.html">' + ic('user', 20) + t('myAccount') + '</a>' : NV.session.online ? '<a href="' + loginHref() + '">' + ic('user', 20) + t('signIn') + '</a>' : '') +
+      (NV.session.user && NV.session.user.role === 'admin' ? '<a href="admin/">' + ic('dash', 20) + t('adminPanel') + '</a>' : '') +
+      '<a href="about.html">' + ic('leaf', 20) + t('aboutUs') + '</a><a href="support.html">' + ic('headset', 20) + t('support') + '</a></nav>' +
+      '<div class="drawer__foot"><a href="account.html#orders">' + ic('box', 18) + t('track') + '</a>' +
       '<button type="button" class="lang-btn" data-lang="' + (NV.lang === 'ar' ? 'en' : 'ar') + '">' + ic('globe', 18) + t('otherLang') + '</button></div>' +
       '</div></div>';
   }
@@ -142,14 +182,29 @@ window.NV = window.NV || {};
       '<p>' + esc(t('footAbout')) + ' ' + esc(t('tagline')) + '.</p>' +
       '<div class="chips">' + NV.config.social.map(function (s) { return '<span class="chip chip--dark" dir="ltr">' + s + '</span>'; }).join('') + '</div></div>' +
       col('fShop', [[L(NV.goals[0].name), 'shop.html?goal=immunity'], [L(NV.goals[1].name), 'shop.html?goal=heart'], [L(NV.goals[5].name), 'shop.html?goal=kids'], [t('offers'), 'shop.html?sale=1'], [t('allCats'), 'shop.html']]) +
-      col('fHelp', [[t('shippingPol'), 'info.html?page=shipping'], [t('returnsPol'), 'info.html?page=returns'], [t('faq'), 'info.html?page=faq'], [t('privacy'), 'info.html?page=privacy'], [t('terms'), 'info.html?page=terms']]) +
+      col('fHelp', [[t('supTitle'), 'support.html'], [t('myAccount'), 'account.html'], [t('shippingPol'), 'info.html?page=shipping'], [t('returnsPol'), 'info.html?page=returns'], [t('faq'), 'support.html#faq'], [t('privacy'), 'info.html?page=privacy'], [t('terms'), 'info.html?page=terms']]) +
       '<div class="footer__col"><h3>' + t('fContact') + '</h3><ul class="footer__contact">' +
       '<li>' + ic('phone', 18) + '<span dir="auto">' + esc(c.phone) + '</span></li><li>' + ic('mail', 18) + '<span dir="auto">' + esc(c.email) + '</span></li>' +
-      '<li>' + ic('clock', 18) + '<span>' + esc(L(c.hours)) + '</span></li><li><a href="info.html?page=about">' + t('about') + '</a></li></ul></div></div>' +
+      '<li>' + ic('clock', 18) + '<span>' + esc(L(c.hours)) + '</span></li><li>' + ic('leaf', 18) + '<a href="about.html">' + t('aboutUs') + '</a></li>' +
+      '<li>' + ic('headset', 18) + '<a href="support.html">' + t('supTitle') + '</a></li></ul></div></div>' +
       '<div class="footer__bar">' + NV.payChips(true) + '<span>' + t('cr') + ': ' + esc(c.cr) + ' · ' + t('vatNo') + ': ' + esc(c.vat) + '</span></div>' +
       '<p class="footer__fine">' + esc(t('disclaimer')) + '</p><p class="footer__fine">' + esc(t('copyright')) + '</p>' +
       '</div></footer>';
   }
+
+  // ---- About band: mission & vision, shown above the footer on every page
+  NV.aboutBand = function () {
+    return '<section class="aboutband" aria-labelledby="h-aboutband"><div class="wrap"><div class="aboutband__box">' +
+      '<img class="aboutband__ghost" src="assets/img/logo-mark-light.png" alt="" loading="lazy">' +
+      '<div class="aboutband__intro"><span class="kicker">' + t('aboutKicker') + '</span>' +
+      '<h2 id="h-aboutband">' + esc(t('aboutBandTitle')) + '</h2><p class="read">' + esc(t('aboutBandText')) + '</p>' +
+      '<div class="aboutband__ctas"><a class="btn btn--cream" href="about.html">' + t('readStory') + ic('arrow', 18, 'flip') + '</a>' +
+      '<a class="btn btn--gold" href="support.html">' + ic('headset', 18) + t('needHelp') + '</a></div></div>' +
+      '<div class="aboutband__cards">' +
+      '<article class="mv"><i>' + ic('target', 26) + '</i><span class="mv__k">' + t('missionK') + '</span><h3>' + t('missionT') + '</h3><p>' + esc(t('missionP')) + '</p></article>' +
+      '<article class="mv"><i>' + ic('eye', 26) + '</i><span class="mv__k">' + t('visionK') + '</span><h3>' + t('visionT') + '</h3><p>' + esc(t('visionP')) + '</p></article>' +
+      '</div></div></div></section>';
+  };
 
   NV.payChips = function (dark) {
     return '<div class="chips">' + [['mada', 'mada'], ['Apple Pay'], ['STC Pay'], ['VISA'], ['Mastercard']].map(function (p) {
@@ -160,7 +215,8 @@ window.NV = window.NV || {};
 
   function tabbar() {
     var page = document.body.dataset.page;
-    var items = [['home', 'home', 'index.html'], ['grid', 'shop', 'shop.html'], ['bag', 'cart', 'cart.html'], ['heart', 'wishlist', 'wishlist.html']];
+    var acc = NV.session.online && !NV.session.user ? loginHref() : 'account.html';
+    var items = [['home', 'home', 'index.html'], ['grid', 'shop', 'shop.html'], ['bag', 'cart', 'cart.html'], ['heart', 'wishlist', 'wishlist.html'], ['user', 'account', acc]];
     return '<nav class="tabbar" aria-label="' + t('menu') + '">' + items.map(function (i) {
       var on = page === i[1];
       return '<a href="' + i[2] + '"' + (on ? ' class="is-active" aria-current="page"' : '') + '>' + ic(i[0], 22) + '<span>' + t(i[1]) + '</span>' +
@@ -170,9 +226,10 @@ window.NV = window.NV || {};
 
   // ---- toast ------------------------------------------------------------
   var toastTimer;
-  NV.toast = function (msg, link) {
+  NV.toast = function (msg, link, warn) {
     var el = document.getElementById('toast');
-    el.innerHTML = ic('check', 20) + '<span>' + esc(msg) + '</span>' + (link ? '<a href="' + link[1] + '">' + esc(link[0]) + '</a>' : '');
+    el.classList.toggle('toast--warn', !!warn);
+    el.innerHTML = ic(warn ? 'info' : 'check', 20) + '<span>' + esc(msg) + '</span>' + (link ? '<a href="' + link[1] + '">' + esc(link[0]) + '</a>' : '');
     el.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
@@ -186,10 +243,61 @@ window.NV = window.NV || {};
     document.querySelectorAll('[data-wish-count]').forEach(function (el) { el.hidden = !w; });
   }
 
+  // ---- form helpers shared by checkout, sign-in, sign-up, account and support
+  NV.field = function (id, label, input, cls, hint) {
+    return '<div class="f ' + (cls || '') + '" id="f-' + id + '"><label for="' + id + '">' + label + '</label>' + input +
+      (hint ? '<span class="hint" id="' + id + '-hint">' + hint + '</span>' : '') + '<span class="err" id="' + id + '-err" aria-live="polite"></span></div>';
+  };
+  NV.pwInput = function (id, autocomplete, describedby) {
+    return '<div class="pw"><input class="input" id="' + id + '" name="' + id + '" type="password" autocomplete="' + autocomplete + '" dir="ltr" required aria-describedby="' + (describedby || id + '-err') + '">' +
+      '<button type="button" class="pw__toggle" data-pw="' + id + '" aria-label="' + esc(t('showPw')) + '" aria-pressed="false">' + ic('eye', 19) + '</button></div>';
+  };
+  NV.setErr = function (id, msgKey, raw) {
+    var f = document.getElementById('f-' + id), el = document.getElementById(id), out = document.getElementById(id + '-err');
+    if (!f || !out) return !msgKey;
+    f.classList.toggle('is-bad', !!msgKey);
+    if (el) el.setAttribute('aria-invalid', !!msgKey);
+    out.textContent = msgKey ? (raw ? msgKey : t(msgKey)) : '';
+    return !msgKey;
+  };
+  // Show server field errors. alias maps an API field name to an input id.
+  NV.showErrors = function (form, fields, alias) {
+    var first = null;
+    Object.keys(fields || {}).forEach(function (k) {
+      var id = (alias && alias[k]) || k;
+      if (!document.getElementById('f-' + id)) return;
+      NV.setErr(id, fields[k]);
+      if (!first) first = document.getElementById(id);
+    });
+    if (first) first.focus();
+    return !!first;
+  };
+  NV.clearErrors = function (form) {
+    form.querySelectorAll('.f.is-bad').forEach(function (f) { NV.setErr(f.id.slice(2), null); });
+  };
+  NV.busy = function (btn, on) {
+    if (!btn) return;
+    btn.disabled = on; btn.classList.toggle('is-busy', on); btn.setAttribute('aria-busy', on);
+  };
+  NV.offlineNote = function () {
+    return '<div class="notice notice--demo">' + ic('info', 20) + '<span>' + esc(t('needServer')) + '</span></div>';
+  };
+  NV.crumbs = function (items) {
+    return '<nav class="crumbs" aria-label="breadcrumb"><a href="index.html">' + t('home') + '</a>' + items.map(function (it, i) {
+      return ic('chev', 14, 'flip') + (i === items.length - 1 ? '<span aria-current="page">' + esc(it[0]) + '</span>' : '<a href="' + it[1] + '">' + esc(it[0]) + '</a>');
+    }).join('') + '</nav>';
+  };
+  NV.STATUS_TONE = { new: 'info', confirmed: 'info', preparing: 'warn', shipped: 'warn', delivered: 'ok', cancelled: 'bad',
+    open: 'info', pending: 'warn', resolved: 'ok', closed: 'mute', paid: 'ok', refunded: 'mute' };
+  NV.pill = function (key, prefix) {
+    return '<span class="pill pill--' + (NV.STATUS_TONE[key] || 'mute') + '">' + esc(t(prefix + key)) + '</span>';
+  };
+
   // ---- mount a page -----------------------------------------------------
   NV.mount = function (opts) {
     document.title = opts.title ? opts.title + ' · ' + L(NV.config.storeName) : L(NV.config.storeName) + ' — ' + t('tagline');
-    document.getElementById('app').innerHTML = header() + '<main id="main" tabindex="-1">' + opts.body + '</main>' + footer() + tabbar() + drawer() +
+    var band = opts.band === false ? '' : NV.aboutBand();
+    document.getElementById('app').innerHTML = header() + '<main id="main" tabindex="-1">' + opts.body + '</main>' + band + footer() + tabbar() + drawer() +
       '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
     refreshCounts();
     NV.on('cart', refreshCounts);
@@ -200,8 +308,9 @@ window.NV = window.NV || {};
   document.addEventListener('click', function (e) {
     var el;
     if ((el = e.target.closest('[data-add]'))) {
-      var qty = parseInt(el.dataset.qty || '1', 10);
-      el.dataset.add.split(',').forEach(function (id) { NV.cart.add(id, qty); });
+      var qty = parseInt(el.dataset.qty || '1', 10), added = 0;
+      el.dataset.add.split(',').forEach(function (id) { added += NV.cart.add(id, qty); });
+      if (!added) { NV.toast(t('limitReached'), [t('viewCart'), 'cart.html'], true); return; }
       NV.toast(t('added'), [t('viewCart'), 'cart.html']);
       if (el.dataset.go) location.href = el.dataset.go;
     } else if ((el = e.target.closest('[data-wish]'))) {
@@ -210,6 +319,11 @@ window.NV = window.NV || {};
         b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'removeWish' : 'addWish'));
       });
       NV.toast(t(on ? 'wishAdded' : 'wishRemoved'), on ? [t('wishlist'), 'wishlist.html'] : null);
+    } else if ((el = e.target.closest('[data-pw]'))) {
+      var inp = document.getElementById(el.dataset.pw), show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      el.setAttribute('aria-pressed', show); el.setAttribute('aria-label', t(show ? 'hidePw' : 'showPw'));
+      el.innerHTML = ic(show ? 'eyeoff' : 'eye', 19);
     } else if ((el = e.target.closest('[data-lang]'))) {
       NV.setLang(el.dataset.lang);
     } else if (e.target.closest('[data-drawer-open]')) {

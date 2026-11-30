@@ -1,5 +1,5 @@
 /* Shop / category page with working filters, search and sorting */
-(function () {
+NV.boot(function () {
   var t = NV.t, L = NV.L, esc = NV.esc, ic = NV.ic;
   var qp = new URLSearchParams(location.search);
   var list = function (k) { return (qp.get(k) || '').split(',').filter(Boolean); };
@@ -144,4 +144,4 @@
   document.getElementById('fopen').addEventListener('click', function () { panel.classList.add('is-open'); document.getElementById('fclose').focus(); });
   ['fclose', 'fapply'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { panel.classList.remove('is-open'); document.getElementById('fopen').focus(); }); });
   render();
-})();
+});

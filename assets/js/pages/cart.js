@@ -1,5 +1,5 @@
 /* Cart page */
-(function () {
+NV.boot(function () {
   var t = NV.t, L = NV.L, esc = NV.esc, ic = NV.ic;
 
   NV.mount({ title: t('cartTitle'), body: '<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="index.html">' + t('home') + '</a>' + ic('chev', 14, 'flip') +
@@ -24,7 +24,7 @@
           '<div class="citem__top"><a href="' + href + '">' + esc(L(p.name)) + '</a><button type="button" class="btn-icon" data-remove="' + p.id + '" aria-label="' + esc(t('remove') + ' — ' + L(p.name)) + '">' + ic('trash', 18) + '</button></div>' +
           '<span class="muted" style="font-size:12.5px"><span dir="ltr">' + esc(p.brand) + '</span> · ' + esc(L(p.spec)) + '</span>' +
           '<div class="citem__bottom">' + NV.money(p.price * i.qty) +
-          '<div class="stepper stepper--sm" role="group" aria-label="' + t('qty') + '"><button type="button" data-step="' + p.id + '" data-d="1" aria-label="' + t('inc') + '"' + (i.qty >= 20 ? ' disabled' : '') + '>' + ic('plus', 16) + '</button>' +
+          '<div class="stepper stepper--sm" role="group" aria-label="' + t('qty') + '"><button type="button" data-step="' + p.id + '" data-d="1" aria-label="' + t('inc') + '"' + (i.qty >= NV.maxQty(p) ? ' disabled' : '') + '>' + ic('plus', 16) + '</button>' +
           '<output aria-live="polite">' + i.qty + '</output><button type="button" data-step="' + p.id + '" data-d="-1" aria-label="' + t('dec') + '"' + (i.qty <= 1 ? ' disabled' : '') + '>' + ic('minus', 16) + '</button></div></div></div></div>';
       }).join('') +
       '<a class="link-arrow" href="shop.html" style="align-self:flex-start;margin-top:6px">' + ic('back', 18, 'flip') + t('continueShopping') + '</a></div>' +
@@ -45,8 +45,10 @@
     var form = document.getElementById('coupon');
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = NV.cart.setCoupon(document.getElementById('code').value);
-      msg = { text: t(ok ? 'couponOk' : 'couponBad'), ok: ok }; render();
+      var btn = form.querySelector('button[type="submit"]'); NV.busy(btn, true);
+      NV.cart.setCoupon(document.getElementById('code').value).then(function (ok) {
+        msg = { text: t(ok ? 'couponOk' : 'couponBad'), ok: ok }; render();
+      });
     });
     var un = document.getElementById('uncode');
     if (un) un.addEventListener('click', function () { NV.cart.clearCoupon(); msg = { text: '', ok: true }; render(); });
@@ -61,4 +63,4 @@
   });
   NV.on('cart', function () { if (!document.activeElement || !document.activeElement.closest('#cart')) render(); });
   render();
-})();
+});
