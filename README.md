@@ -1,6 +1,6 @@
 # Natu Vita Store — local version (Arabic / English)
 
-**Live demo · العرض المباشر:** https://mutasimkharif.github.io/natu-vita-store/ (GitHub Pages, updates about a minute after each commit to `main`). GitHub Pages can't run PHP, so the demo shows the preview mode: browsing, cart and a demo checkout. Accounts, orders and the admin panel need WAMP (section 2).
+
 
 **التشغيل الكامل على WAMP (مع الحسابات والطلبات ولوحة التحكم):**
 1. انسخ المجلد `natu-vita-store` إلى `C:\wamp64\www\` وشغّل WAMP حتى تصبح أيقونته خضراء.
