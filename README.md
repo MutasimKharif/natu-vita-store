@@ -19,6 +19,7 @@ This folder is a working copy of the Natu Vita storefront that runs on your own 
 - **About band on every page:** the mission and vision appear above the footer on every page, and there is a full **About us** page.
 - **Support centre:** contact options, quick-help links, FAQ and a support request form. Customers follow the replies in their account.
 - **Admin panel:** overview, orders, customers, products and stock, discount codes, support tickets and settings.
+- **Store policies:** a separate page for each policy (shipping, returns, payment, privacy, terms, product safety) plus a policies hub. They are linked from the About band on every page, the footer, the home trust strip, the product page, checkout, sign-up and the support centre.
 
 It still takes **no real payments**. The payment step records the method the customer chose, and the team marks the order as paid in the admin panel.
 
@@ -54,7 +55,10 @@ It still takes **no real payments**. The payment step records the method the cus
 | `support.html` | Support centre: contact options, quick help, FAQ, support request form |
 | `about.html` | About us: story, mission, vision, values |
 | `wishlist.html` | Saved products |
-| `info.html?page=…` | shipping, returns, faq, privacy, terms |
+| `policies.html` | Store policies hub |
+| `shipping-policy.html`, `returns-policy.html`, `payment-policy.html` | Shipping & delivery, returns & refunds, payment & pricing |
+| `privacy-policy.html`, `terms.html`, `product-safety.html` | Privacy & data protection, terms & conditions, product safety & health disclaimer |
+| `info.html?page=…` | Old links only: forwards to the matching policy page |
 | `admin/` | Admin panel (admins only) |
 
 ## 4. The admin panel
@@ -83,6 +87,7 @@ There is no build step. Edit a file, save it, then refresh the browser.
 | Product names, descriptions, supplement facts, photos | `assets/js/data.js` and `assets/img/products/` |
 | Phone, WhatsApp, email, working hours, reply time, CR and VAT numbers | `assets/js/config.js` (`contact`) |
 | Mission, vision, About and Support wording | `assets/js/i18n.js` (`missionP`, `visionP`, `about…`, `sup…`) and `assets/js/pages/support.js` (FAQ) |
+| Policy texts (shipping, returns, payment, privacy, terms, product safety) and their "last updated" date | `assets/js/policies.js`. Fees, cities and contact details fill in automatically from `config.js` and the admin settings. |
 | Any other interface wording | `assets/js/i18n.js` (`ar` and `en`), admin panel wording in `admin/admin-i18n.js` |
 | Colors, spacing, fonts | `assets/css/styles.css` (store) and `admin/admin.css` (admin) |
 
@@ -101,7 +106,8 @@ There is no build step. Edit a file, save it, then refresh the browser.
 
 - **Prices are proposed launch prices** (SAR, VAT included), benchmarked against Saudi pharmacies in November 2026. Crossed-out prices are placeholders. Set your real prices in the admin panel.
 - **Promises taken from the feasibility study** must be true before going live: "registered with the SFDA", same-day chilled delivery in Riyadh, Jeddah and Dammam, and Aramex/SMSA shipping.
-- **Placeholders in [brackets]** need your real details: phone, WhatsApp, email, working hours, reply time, CR number and VAT number in `config.js`, and the shipping, returns, privacy and terms texts in `info.js`.
+- **Placeholders in [brackets]** need your real details: phone, WhatsApp, email, working hours, reply time, CR number and VAT number in `config.js`, and the items marked in `assets/js/policies.js` (cut-off time, delivery days, refund days, return shipping cost, company name, e-commerce authentication number, payment gateway, server location).
+- **The policies are drafts.** They follow the Saudi E-Commerce Law (7-day return right, the health-reasons exception, the 15-day late-delivery right) and the Personal Data Protection Law (your customers' rights, 30-day reply). Have a lawyer review them before launch: a new Consumer Protection Law was published in November 2026, and SDAIA is consulting on changes to the data protection regulations.
 - **The printed order summary is not a ZATCA e-invoice.** Use Salla's invoices (or another ZATCA-compliant system) for tax invoices.
 - **Product photos and brand names** belong to their manufacturers. Make sure your supplier or distributor agreement lets you use them.
 
@@ -109,7 +115,7 @@ There is no build step. Edit a file, save it, then refresh the browser.
 
 Salla hosts the live store and has its own customer accounts, orders, coupons and dashboard, so the PHP back end in this folder is not uploaded to Salla. It is there so you can run, demo and test the full experience on your laptop, or self-host it later. To carry the design over:
 
-1. **No code (fastest):** in the Salla dashboard, pick a theme. Set the primary color to `#0F5A40` and the accent to `#BFA060`, then upload the logo from `assets/img/`. Import products using `data/products.csv`. Copy the mission, vision and FAQ texts into Salla's pages.
+1. **No code (fastest):** in the Salla dashboard, pick a theme. Set the primary color to `#0F5A40` and the accent to `#BFA060`, then upload the logo from `assets/img/`. Import products using `data/products.csv`. Copy the mission, vision, FAQ and policy texts into Salla's pages (Salla also has its own fields for the return and privacy policies).
 2. **Custom theme (closest to this design):** Salla themes use the Twilight engine with Twig templates. Install the Salla CLI with `npm install -g @salla.sa/cli`, then run `salla login` and `salla theme create`. Preview against a demo store with `salla theme preview`, and port the styles and layouts from this folder into the theme.
 
 ## 9. Folder map
@@ -118,6 +124,7 @@ Salla hosts the live store and has its own customer accounts, orders, coupons an
 natu-vita-store/
 ├── index.html, shop.html, product.html, cart.html, checkout.html, wishlist.html, info.html
 ├── login.html, signup.html, account.html, support.html, about.html
+├── policies.html + shipping-policy, returns-policy, payment-policy, privacy-policy, terms, product-safety (.html)
 ├── install.php            one-time setup: database, tables, first admin (delete after use)
 ├── admin/                 admin panel: index.html, admin.js, admin-i18n.js, admin.css
 ├── api/                   PHP back end (JSON): session, auth, account, orders, coupon, support, newsletter, admin
@@ -131,7 +138,7 @@ natu-vita-store/
     ├── css/  styles.css, fonts.css
     ├── fonts/  Noto Kufi Arabic, Noto Naskh Arabic, Plus Jakarta Sans (SIL Open Font License)
     ├── img/  logo, brand photo, products/
-    └── js/   config.js, data.js, i18n.js, core.js (session, cart, API), ui.js (header, About band, footer), pages/*.js
+    └── js/   config.js, data.js, policies.js (policy texts), i18n.js, core.js (session, cart, API), ui.js (header, About band, footer), pages/*.js
 ```
 
 ## 10. Troubleshooting
